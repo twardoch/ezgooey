@@ -20,35 +20,35 @@ def get_git_tag_version() -> Optional[str]:
             capture_output=True,
             text=True,
             cwd=os.path.dirname(os.path.abspath(__file__)),
-            check=False
+            check=False,
         )
-        
+
         if result.returncode == 0:
             tag = result.stdout.strip()
             # Clean up tag format (remove 'v' prefix if present)
-            if tag.startswith('v'):
+            if tag.startswith("v"):
                 tag = tag[1:]
             return tag
-        
+
         # If no tags exist, try to get from git log
         result = subprocess.run(
             ["git", "log", "--oneline", "-1"],
             capture_output=True,
             text=True,
             cwd=os.path.dirname(os.path.abspath(__file__)),
-            check=False
+            check=False,
         )
-        
+
         if result.returncode == 0:
             # Look for version pattern in commit message
             commit_msg = result.stdout.strip()
-            version_match = re.search(r'v?(\d+\.\d+\.\d+)', commit_msg)
+            version_match = re.search(r"v?(\d+\.\d+\.\d+)", commit_msg)
             if version_match:
                 return version_match.group(1)
-            
+
     except (subprocess.SubprocessError, FileNotFoundError):
         pass
-    
+
     return None
 
 
@@ -56,12 +56,12 @@ def get_version_from_file(file_path: str) -> Optional[str]:
     """Get version from a file (fallback method)."""
     try:
         if os.path.exists(file_path):
-            with open(file_path, 'r') as f:
+            with open(file_path, "r") as f:
                 content = f.read().strip()
                 # Handle both VERSION.txt format and __version__ format
-                if content.startswith('v'):
+                if content.startswith("v"):
                     return content[1:]
-                elif content.startswith('__version__'):
+                elif content.startswith("__version__"):
                     match = re.search(r'["\']([^"\']*)["\']', content)
                     if match:
                         return match.group(1)
@@ -69,7 +69,7 @@ def get_version_from_file(file_path: str) -> Optional[str]:
                     return content
     except (IOError, OSError):
         pass
-    
+
     return None
 
 
@@ -85,45 +85,45 @@ def get_version() -> str:
     version = get_git_tag_version()
     if version:
         return version
-    
+
     # Try VERSION.txt
     version = get_version_from_file("VERSION.txt")
     if version:
         return version
-    
+
     # Try __init__.py
     version = get_version_from_file("ezgooey/__init__.py")
     if version:
         return version
-    
+
     # Default fallback
     return "0.0.0"
 
 
 def is_valid_semver(version: str) -> bool:
     """Check if version follows semantic versioning format."""
-    pattern = r'^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?$'
+    pattern = r"^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?$"
     return bool(re.match(pattern, version))
 
 
 def bump_version(version: str, part: str = "patch") -> str:
     """
     Bump version according to semantic versioning.
-    
+
     Args:
         version: Current version string
         part: Which part to bump ('major', 'minor', 'patch')
-    
+
     Returns:
         New version string
     """
     if not is_valid_semver(version):
         raise ValueError(f"Invalid semantic version: {version}")
-    
+
     # Split version into parts
-    parts = version.split('.')
+    parts = version.split(".")
     major, minor, patch = int(parts[0]), int(parts[1]), int(parts[2])
-    
+
     if part == "major":
         major += 1
         minor = 0
@@ -135,14 +135,14 @@ def bump_version(version: str, part: str = "patch") -> str:
         patch += 1
     else:
         raise ValueError(f"Invalid part: {part}. Must be 'major', 'minor', or 'patch'")
-    
+
     return f"{major}.{minor}.{patch}"
 
 
 if __name__ == "__main__":
     # CLI interface for version management
     import sys
-    
+
     if len(sys.argv) > 1:
         command = sys.argv[1]
         if command == "get":

@@ -7,18 +7,19 @@ It also includes a logging module with colored output that works in both termina
 ## Who is `ezgooey` for?
 
 Python developers who:
-*   Already use `argparse` for CLI apps
-*   Want a GUI option without rewriting argument parsing
-*   Need to support both GUI and CLI users from one script
-*   Want better-looking logs in both environments
+
+- Already use `argparse` for CLI apps
+- Want a GUI option without rewriting argument parsing
+- Need to support both GUI and CLI users from one script
+- Want better-looking logs in both environments
 
 ## Key Features
 
-*   **One decorator:** Add `@ezgooey` to your parser function
-*   **Automatic mode switching:** GUI when no args given, CLI otherwise
-*   **Drop-in replacement:** Works with existing `argparse` code
-*   **Colored logging:** Enhanced output for both terminal and Gooey
-*   **Full Gooey support:** All Gooey decorator options work unchanged
+- **One decorator:** Add `@ezgooey` to your parser function
+- **Automatic mode switching:** GUI when no args given, CLI otherwise
+- **Drop-in replacement:** Works with existing `argparse` code
+- **Colored logging:** Enhanced output for both terminal and Gooey
+- **Full Gooey support:** All Gooey decorator options work unchanged
 
 ## Installation
 
@@ -66,9 +67,10 @@ if __name__ == '__main__':
 ```
 
 **Behavior:**
-*   `python script.py` → Opens GUI
-*   `python script.py file.txt -v` → Runs as CLI
-*   The decorator handles all conditional logic
+
+- `python script.py` → Opens GUI
+- `python script.py file.txt -v` → Runs as CLI
+- The decorator handles all conditional logic
 
 **Advanced example with Gooey options:**
 
@@ -182,21 +184,22 @@ Standard levels plus `SUCCESS` for positive feedback. Output is color-coded by s
 
 ### `ezgooey.ez`
 
-1.  **Conditional import:** Imports `gooey` only when needed
-2.  **Mode detection:** Uses GUI mode when Gooey is available and no CLI args given
-3.  **Monkey-patching:** Extends `argparse` methods to accept Gooey-specific options (`widget`, `gooey_options`) without breaking CLI mode
+1. **Conditional import:** Imports `gooey` only when needed
+1. **Mode detection:** Uses GUI mode when Gooey is available and no CLI args given
+1. **Monkey-patching:** Extends `argparse` methods to accept Gooey-specific options (`widget`, `gooey_options`) without breaking CLI mode
 
 Example: `parser.add_argument(..., widget='FileChooser')` works in both modes.
 
 ### `ezgooey.logging`
 
 Configures Python's standard logging with:
-*   Colored output using the `colored` library
-*   Rich text formatting compatible with Gooey's console
-*   Unbuffered output for immediate GUI feedback
-*   Custom `SUCCESS` level with green text
-*   `init()` function for one-time setup
-*   `logger()` function that adds `success()` method to loggers
+
+- Colored output using the `colored` library
+- Rich text formatting compatible with Gooey's console
+- Unbuffered output for immediate GUI feedback
+- Custom `SUCCESS` level with green text
+- `init()` function for one-time setup
+- `logger()` function that adds `success()` method to loggers
 
 ## Project Structure
 
@@ -221,9 +224,9 @@ ezgooey/
 
 ## Dependencies
 
-*   [Gooey](https://github.com/chriskiehl/Gooey) - GUI generation
-*   [wxPython](https://wxpython.org/) - GUI toolkit (required by Gooey)
-*   [colored](https://pypi.org/project/colored/) - Terminal colors
+- [Gooey](https://github.com/chriskiehl/Gooey) - GUI generation
+- [wxPython](https://wxpython.org/) - GUI toolkit (required by Gooey)
+- [colored](https://pypi.org/project/colored/) - Terminal colors
 
 Installed automatically with pip.
 

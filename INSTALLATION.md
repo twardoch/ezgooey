@@ -11,11 +11,13 @@ pip install ezgooey
 ### Option 2: Using Installation Script
 
 #### Unix/Linux/macOS
+
 ```bash
 curl -sSL https://github.com/twardoch/ezgooey/raw/master/scripts/install.sh | bash
 ```
 
 #### Windows PowerShell
+
 ```powershell
 iwr https://github.com/twardoch/ezgooey/raw/master/scripts/install.ps1 | iex
 ```
@@ -39,11 +41,11 @@ pip install -e .
 
 ## Installation Methods Comparison
 
-| Method | Use Case | Advantages | Disadvantages |
-|--------|----------|------------|---------------|
-| pip | General use | Simple, standard | Requires Python/pip knowledge |
-| Script | First-time users | Automatic setup, verification | Requires internet connection |
-| Source | Development | Latest features, editable | Requires git, more complex |
+| Method | Use Case         | Advantages                    | Disadvantages                 |
+| ------ | ---------------- | ----------------------------- | ----------------------------- |
+| pip    | General use      | Simple, standard              | Requires Python/pip knowledge |
+| Script | First-time users | Automatic setup, verification | Requires internet connection  |
+| Source | Development      | Latest features, editable     | Requires git, more complex    |
 
 ## Verification
 
@@ -83,15 +85,18 @@ pip install -e .
 ## Platform-Specific Notes
 
 ### Windows
+
 - **Python Installation**: Download from python.org or use Microsoft Store
 - **PowerShell**: Use PowerShell (not Command Prompt) for best experience
 - **wxPython**: May require Visual C++ redistributables
 
 ### macOS
+
 - **Python Installation**: Use Homebrew (`brew install python`) or python.org
 - **Xcode**: May need Xcode command-line tools for wxPython
 
 ### Linux
+
 - **Python Installation**: Use package manager (`apt install python3-pip`)
 - **System Dependencies**: May need development packages for wxPython:
   ```bash
@@ -110,18 +115,22 @@ pip install -e .
 ### Common Issues
 
 1. **wxPython Installation Fails**
+
    - **Solution**: Install system dependencies (see Linux section)
    - **Alternative**: Use conda: `conda install wxpython`
 
-2. **Permission Errors**
+1. **Permission Errors**
+
    - **Solution**: Use `pip install --user ezgooey`
    - **Alternative**: Use virtual environment
 
-3. **Python Version Issues**
+1. **Python Version Issues**
+
    - **Solution**: Ensure Python 3.8+ is installed
    - **Check**: `python --version` or `python3 --version`
 
-4. **Import Errors**
+1. **Import Errors**
+
    - **Solution**: Verify installation: `pip list | grep ezgooey`
    - **Fix**: Reinstall: `pip uninstall ezgooey && pip install ezgooey`
 
@@ -140,17 +149,20 @@ pip uninstall ezgooey
 ## Alternative Installation Methods
 
 ### Using pipx (Isolated Installation)
+
 ```bash
 pipx install ezgooey
 ```
 
 ### Using conda
+
 ```bash
 # Note: May not always have latest version
 conda install -c conda-forge ezgooey
 ```
 
 ### Using poetry
+
 ```bash
 poetry add ezgooey
 ```
@@ -164,6 +176,7 @@ poetry add ezgooey
 ## Next Steps
 
 After installation:
+
 - [README.md](README.md) - Basic usage and examples
 - [DEVELOPMENT.md](DEVELOPMENT.md) - Development guide
 - [Examples](examples/) - Sample applications (if available)

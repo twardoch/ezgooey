@@ -10,10 +10,10 @@ description: Add a Gooey GUI to any argparse-based Python CLI with one decorator
 
 `ezgooey` wraps [Gooey](https://github.com/chriskiehl/Gooey) — the library that turns argparse CLIs into cross-platform desktop GUIs — and adds automatic mode-switching so your script always does the right thing:
 
-| How it is launched | What happens |
-|---|---|
-| `python script.py` (no args) | Opens Gooey GUI window |
-| `python script.py --flag value` | Runs as a normal CLI |
+| How it is launched              | What happens           |
+| ------------------------------- | ---------------------- |
+| `python script.py` (no args)    | Opens Gooey GUI window |
+| `python script.py --flag value` | Runs as a normal CLI   |
 
 You write one parser. `ezgooey` decides which mode to use at runtime.
 
@@ -66,7 +66,7 @@ log.success("all done!")                # green   ← custom level 25
 ```
 
 `init()` wraps stdout in an unbuffered stream so GUI output appears
-immediately in Gooey's rich-text console.  The same code works unchanged
+immediately in Gooey's rich-text console. The same code works unchanged
 in a terminal.
 
 ## How It Works
@@ -95,26 +95,26 @@ This means Gooey-specific options in your parser code never raise
 
 ### Custom log level
 
-`SUCCESS = 25` sits between `INFO` (20) and `WARNING` (30).  The `logger()`
+`SUCCESS = 25` sits between `INFO` (20) and `WARNING` (30). The `logger()`
 factory attaches a `success()` convenience method that logs at this level.
 
 ## API Reference
 
 ### `ezgooey.ez`
 
-| Symbol | Description |
-|---|---|
-| `ezgooey(*args, **kwargs)` | Decorator/decorator-factory. In GUI mode delegates to `gooey.Gooey`. In CLI mode is a no-op. |
-| `ArgumentParser` | Alias for `gooey.GooeyParser` (GUI) or `argparse.ArgumentParser` (CLI). Import this instead of `argparse.ArgumentParser` for IDE-friendly code. |
+| Symbol                     | Description                                                                                                                                     |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ezgooey(*args, **kwargs)` | Decorator/decorator-factory. In GUI mode delegates to `gooey.Gooey`. In CLI mode is a no-op.                                                    |
+| `ArgumentParser`           | Alias for `gooey.GooeyParser` (GUI) or `argparse.ArgumentParser` (CLI). Import this instead of `argparse.ArgumentParser` for IDE-friendly code. |
 
 ### `ezgooey.logging`
 
-| Symbol | Description |
-|---|---|
+| Symbol                       | Description                                                                       |
+| ---------------------------- | --------------------------------------------------------------------------------- |
 | `init(level=INFO, format=…)` | Configure root logger. Safe to call multiple times; always updates the log level. |
-| `logger(name="app")` | Return a named logger with an extra `success()` method. |
-| `SUCCESS` | Integer constant `25` — the custom success log level. |
-| All `logging.*` names | Re-exported from the standard `logging` module. |
+| `logger(name="app")`         | Return a named logger with an extra `success()` method.                           |
+| `SUCCESS`                    | Integer constant `25` — the custom success log level.                             |
+| All `logging.*` names        | Re-exported from the standard `logging` module.                                   |
 
 ## Advanced Example
 

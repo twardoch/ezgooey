@@ -143,29 +143,32 @@ make release-major  # 1.2.3 -> 2.0.0
 ### Release Steps
 
 1. **Validation**: Clean working directory, on main branch
-2. **Version bump**: Calculate and update version
-3. **Testing**: Full test suite
-4. **Build**: Create distributions
-5. **Git operations**: Commit and tag
-6. **Publish**: Upload to GitHub and PyPI
+1. **Version bump**: Calculate and update version
+1. **Testing**: Full test suite
+1. **Build**: Create distributions
+1. **Git operations**: Commit and tag
+1. **Publish**: Upload to GitHub and PyPI
 
 ## Continuous Integration
 
 ### GitHub Actions
 
 - **ci.yml**: Main pipeline
+
   - Multi-platform (Linux, macOS, Windows)
   - Multi-version (Python 3.8-3.12)
   - Linting and type checking
   - Coverage reports
 
 - **release.yml**: Release automation
+
   - Full testing
   - Package building
   - GitHub releases
   - PyPI publishing
 
 - **dev.yml**: Development feedback
+
   - Fast testing on key platforms
 
 ### Required Secrets
@@ -222,9 +225,9 @@ pip install -e ".[dev]"   # With dev dependencies
 ### Common Problems
 
 1. **Version not updating**: Push git tags to remote
-2. **Tests failing**: Check Python version and dependencies
-3. **Build errors**: Verify all dependencies installed
-4. **Import errors**: Reinstall package
+1. **Tests failing**: Check Python version and dependencies
+1. **Build errors**: Verify all dependencies installed
+1. **Import errors**: Reinstall package
 
 ### Debug Commands
 
@@ -238,11 +241,11 @@ pip list | grep -E "(gooey|wxpython|colored)"           # Check key dependencies
 ## Contributing
 
 1. Fork repository
-2. Create feature branch
-3. Make changes
-4. Add tests
-5. Pass all tests
-6. Submit pull request
+1. Create feature branch
+1. Make changes
+1. Add tests
+1. Pass all tests
+1. Submit pull request
 
 ### Workflow
 

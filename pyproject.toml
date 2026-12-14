@@ -5,33 +5,27 @@ build-backend = "hatchling.build"
 
 [project]
 name = "ezgooey"
-authors = [
-    {name = "Adam Twardoch", email = "adam+github@twardoch.com"},
-]
+authors = [{ name = "Adam Twardoch", email = "adam+github@twardoch.com" }]
 description = "Simplifies making GUI+CLI apps with Gooey"
 readme = "README.md"
-license = {text = "MIT"}
+license = { text = "MIT" }
 requires-python = ">=3.8"
 classifiers = [
-    "Development Status :: 4 - Beta",
-    "License :: OSI Approved :: MIT License",
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.8",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "Operating System :: OS Independent",
-    "Topic :: Software Development :: Libraries :: Python Modules",
-    "Topic :: Software Development :: User Interfaces",
-    "Intended Audience :: Developers",
+  "Development Status :: 4 - Beta",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.8",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Operating System :: OS Independent",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Topic :: Software Development :: User Interfaces",
+  "Intended Audience :: Developers",
 ]
 keywords = ["gooey", "gui", "cli", "argparse", "desktop"]
-dependencies = [
-    "wxPython>=4.1.1",
-    "Gooey>=1.0.8",
-    "colored>=1.4.2",
-]
+dependencies = ["wxPython>=4.1.1", "Gooey>=1.0.8", "colored>=1.4.2"]
 dynamic = ["version"]
 
 [project.urls]
@@ -43,14 +37,14 @@ Changelog = "https://github.com/twardoch/ezgooey/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 dev = [
-    "pytest>=7.0.0",
-    "pytest-cov>=4.0.0",
-    "pytest-mock>=3.10.0",
-    "ruff>=0.4.0",
-    "mypy>=1.0.0",
-    "twine>=4.0.0",
-    "build>=0.9.0",
-    "hatch-vcs",
+  "pytest>=7.0.0",
+  "pytest-cov>=4.0.0",
+  "pytest-mock>=3.10.0",
+  "ruff>=0.4.0",
+  "mypy>=1.0.0",
+  "twine>=4.0.0",
+  "build>=0.9.0",
+  "hatch-vcs",
 ]
 
 [tool.hatch.version]
@@ -90,41 +84,36 @@ python_files = ["test_*.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
 addopts = [
-    "-v",
-    "--tb=short",
-    "--strict-markers",
-    "--strict-config",
-    "--disable-warnings",
+  "-v",
+  "--tb=short",
+  "--strict-markers",
+  "--strict-config",
+  "--disable-warnings",
 ]
 filterwarnings = [
-    "ignore::DeprecationWarning",
-    "ignore::PendingDeprecationWarning",
+  "ignore::DeprecationWarning",
+  "ignore::PendingDeprecationWarning",
 ]
 markers = [
-    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
-    "integration: marks tests as integration tests",
-    "unit: marks tests as unit tests",
+  "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+  "integration: marks tests as integration tests",
+  "unit: marks tests as unit tests",
 ]
 
 [tool.coverage.run]
 source = ["ezgooey"]
-omit = [
-    "*/tests/*",
-    "*/venv/*",
-    "*/build/*",
-    "*/dist/*",
-]
+omit = ["*/tests/*", "*/venv/*", "*/build/*", "*/dist/*"]
 
 [tool.coverage.report]
 exclude_lines = [
-    "pragma: no cover",
-    "def __repr__",
-    "if self.debug:",
-    "if settings.DEBUG",
-    "raise AssertionError",
-    "raise NotImplementedError",
-    "if 0:",
-    "if __name__ == .__main__.:",
-    "class .*\\bProtocol\\):",
-    "@(abc\\.)?abstractmethod",
+  "pragma: no cover",
+  "def __repr__",
+  "if self.debug:",
+  "if settings.DEBUG",
+  "raise AssertionError",
+  "raise NotImplementedError",
+  "if 0:",
+  "if __name__ == .__main__.:",
+  "class .*\\bProtocol\\):",
+  "@(abc\\.)?abstractmethod",
 ]
